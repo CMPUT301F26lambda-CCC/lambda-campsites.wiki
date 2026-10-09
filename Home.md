@@ -8,6 +8,6 @@ We are designing a lottery-based campsite reservation system that gives people a
 # Project Milestones
 
 ### Project Part 2 - Preparation
-1. [Product Backlog](Project-Part-2.-1-Product-Backlog)
+1. Product Backlog
 2. User Interface Mockups and Storyboard Sequences
 3. Object-Oriented Analysis
