@@ -6,7 +6,7 @@ The team split up the Part 2 work. Each member is responsible for the backlog, U
 
 ## Decisions
 - All work is tracked with GitHub Issues and the project wiki.
-- UI mockups can be made in Figma or with any AI tool.
+- UI mockups can be made in Figma.
 - Storyboards start only after the UI is finalised.
 
 ## Action Items
