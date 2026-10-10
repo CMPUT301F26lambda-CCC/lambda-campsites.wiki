@@ -21,7 +21,7 @@ We are designing a lottery-based campsite reservation system that gives people a
 
 ## Project Milestones
 - **Part 2: Preparation**
-  - [[Part 2: Product Backlog]] - lists all user stories
+  - [[Part 2: Product Backlog]](https://github.com/orgs/CMPUT301F26lambda-CCC/projects/1/views/1) - lists all user stories
   - [Kanban board](https://github.com/orgs/CMPUT301F26lambda-CCC/projects/1/views/1?layout=board) - tracks user stories in progress
   - [[Part 2: Storyboard]] - app screens and how they connect
   - [[Part 2: CRC Cards]] - CRC cards for the main classes
