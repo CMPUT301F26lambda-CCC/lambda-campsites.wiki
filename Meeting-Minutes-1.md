@@ -1,5 +1,5 @@
 **Date:** October 8, 2026
-**Attendees:** name, name, name
+**Attendees:** Sashreek, Lalith, Aarush, Raghav, Sreeman, Harman
 
 ## Summary
 The team split up the Part 2 work. Each member is responsible for the backlog, UI and storyboard for their own 10 user stories.
