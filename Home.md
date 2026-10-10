@@ -15,6 +15,11 @@ We are designing a lottery-based campsite reservation system that gives people a
 | ccid | username |
 | ccid | username |
 
+## Meetings
+
+- [[Meeting Minutes 1]]
+
+
 
 <br><br>
 # Project Milestones
