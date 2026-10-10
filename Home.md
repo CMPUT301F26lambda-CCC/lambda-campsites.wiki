@@ -4,6 +4,18 @@
 
 We are designing a lottery-based campsite reservation system that gives people a fair opportunity to sign up for popular campsites without constantly monitoring reservation websites. See the Kanban board or product backlog linked below for features in progress!
 
+## Members
+
+| CCID | GitHub Username |
+|------|-----------------|
+| ccid | Herman151001 |
+| saddanki | Sashreek007 |
+| ccid | Vigorous27 |
+| ccid | username |
+| ccid | username |
+| ccid | username |
+
+
 <br><br>
 # Project Milestones
 
