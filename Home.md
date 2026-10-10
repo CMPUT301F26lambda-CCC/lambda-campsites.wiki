@@ -1,4 +1,4 @@
-## Welcome to the lambda-campsites wiki!
+# Welcome to the lambda-campsites wiki!
 
 [Project Problem Description](https://ualberta-cmput301.github.io/projects/project_problem_descr.html)
 
