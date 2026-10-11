@@ -15,4 +15,14 @@ US 01.02.01 | As an entrant, I want to join the waiting list for a campsite lott
 US 01.02.02 | As an entrant, I want to leave the waiting list for a campsite lottery. | Low | 2
 US 01.03.01 | As an entrant, I want to receive a notification when I win the campsite lottery. | High | 3
 US 01.03.02 | As an entrant, I want to receive a notification when I lose the campsite lottery. | Low | 2
+US 03.01.01 | As an admin, I want to remove registered campsites. | Medium | 3
+US 03.02.01 | As an admin, I want to remove profiles. | Medium | 3
+US 03.03.01 | As an admin, I want to remove images. | Medium | 3
+US 03.04.01 | As an admin, I want to browse campsites. | Low | 2
+US 03.05.01 | As an admin, I want to browse profiles. | Low | 2
+US 03.06.01 | As an admin, I want to browse uploaded images so I can remove them if necessary. | Medium | 3
+US 03.07.01 | As an admin, I want to remove campsite owners that violate app policy. | High | 5
+US 03.08.01 | As an admin, I want to review logs of all notifications. | Medium | 3
+US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile. | High | 5
+US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite. | Medium | 3
 
