@@ -11,7 +11,7 @@ We are designing a lottery-based campsite reservation system that gives people a
 | ccid | Herman151001 |
 | saddanki | Sashreek007 |
 | lvalluru | Vigorous27  |
-| ccid | username |
+| Aarush | aarushb |
 | ccid | username |
 | ccid | username |
 
