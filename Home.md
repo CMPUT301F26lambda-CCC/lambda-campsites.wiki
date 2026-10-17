@@ -6,14 +6,14 @@ We are designing a lottery-based campsite reservation system that gives people a
 
 ## Members
 
-| CCID | GitHub Username |
-|------|-----------------|
-| harmanj6 | Herman151001 |
-| saddanki | Sashreek007 |
-| lvalluru | Vigorous27  |
-| Aarush | aarushb |
-| Rsethi3 | RaghavSethi006 |
-| ccid | username |
+| CCID     | GitHub Username|
+|----------|----------------|
+| harmanj6 | Herman151001   |
+| saddanki | Sashreek007    |
+| lvalluru | Vigorous27     |
+| Aarush   | aarushb        |
+| Rsethi3  | RaghavSethi006 |
+| gokula   | sreeman7       |
 
 ## Meetings
 
