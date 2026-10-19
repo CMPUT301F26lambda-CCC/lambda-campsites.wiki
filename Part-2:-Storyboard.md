@@ -37,7 +37,7 @@ User stories: US 01.09.01; US 01.08.01
 ### 04\. NotificationService
 
 Type: Application service  
-User stories: US 01.10.01; supports US 02.05.01
+User stories: US 01.03.01; US 01.03.02; US 01.05.01; US 01.07.02; US 01.10.01; supports US 02.05.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
@@ -45,6 +45,8 @@ User stories: US 01.10.01; supports US 02.05.01
 | Suppress optional notifications when the entrant has opted out. | Entrant |
 | Deliver permitted notifications through the platform notification adapter. | NotificationGateway |
 | Optionally notify selected entrants after draw results are saved; notification delivery must not determine draw success. | LotteryDrawService, NotificationGateway |
+| Send lottery outcome notifications to entrants, informing them whether they won or they lose. | LotteryEntry, Entrant |
+| Send reservation status notifications to entrants, confirming reservations and confirming cancellations. | Booking, Entrant |
 
 ### 
 
@@ -69,16 +71,12 @@ User stories: US 02.01.01–US 02.01.04; US 02.03.01; US 02.04.01–US 02.04.07;
 | Identify the owner for ownership checks during campsite and lottery operations. | CampsiteService, LotteryService |
 | Provide the owner identity used to retrieve owned campsites. | CampsiteService |
 
-### 
 
-### 
-
-### 
 
 ### 07\. Campsite
 
 Type: Entity  
-User stories: US 02.01.01–US 02.01.04; US 02.02.01; US 02.06.01
+User stories: US 01.01.04; US 01.01.05; US 02.01.01–US 02.01.04; US 02.02.01; US 02.06.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
@@ -87,6 +85,8 @@ User stories: US 02.01.01–US 02.01.04; US 02.02.01; US 02.06.01
 | Enforce campsite field rules, including a positive maximum occupancy and valid map coordinates. | CampsiteService |
 | Provide current details for owner viewing and QR-linked public viewing. | CampsiteService, QRCodeService |
 | Identify the campsite referenced by bookings, ratings, and lottery listings. | Booking, Rating, LotteryListing |
+| Provide campsite summary information, including name, location, maximum occupancy, and rating. | CampsiteList, Rating |
+| Provide detailed campsite information when an entrant opens a campsite. | CampsiteService |
 
 ### 08\. CampsiteService
 
@@ -361,3 +361,15 @@ User stories: US 02.12.01
 | Send a message from a campsite owner to the entrant associated with a reservation. | Booking, Entrant, PersistenceGateway |
 | List the message history between an owner and an entrant for a reservation, visible to both of them. | PersistenceGateway |
 | Restrict message access to only the campsite owner and entrant tied to that reservation. | Booking |
+
+### 31\. CampsiteList
+
+Type: Entity  
+User stories: US 01.01.01–US 01.01.03
+
+| Responsibilities | Collaborators |
+| :---- | :---- |
+| Maintains the system collection of campsites. | Campsite, CampsiteService |
+| Filters and searches campsites by location, date ranges, and guest count. | Campsite, CampsiteService |
+| Retrieves specific Campsite instances by ID or search criteria. | Campsite, CampsiteService |
+| Displays a list of campsites matching the entrant's applied filters. | Campsite, CampsiteService |
