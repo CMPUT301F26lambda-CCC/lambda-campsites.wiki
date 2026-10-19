@@ -49,7 +49,7 @@ User stories: US 01.03.01; US 01.03.02; US 01.05.01; US 01.07.02; US 01.10.01; s
 | Suppress optional notifications when the entrant has opted out. | Entrant |
 | Deliver permitted notifications through the platform notification adapter. | NotificationGateway |
 | Optionally notify selected entrants after draw results are saved; notification delivery must not determine draw success. | LotteryDrawService, NotificationGateway |
-| Send lottery outcome notifications to entrants, informing them whether they won or they lose. | LotteryEntry, Entrant |
+| Send lottery outcome notifications to entrants, informing them whether they won or they lose. | LotteryEntry, LotteryDrawService, Entrant |
 | Send reservation status notifications to entrants, confirming reservations and confirming cancellations. | Booking, Entrant |
 
 ### 
@@ -221,7 +221,7 @@ User stories: US 02.06.01
 ### 18\. BookingCalendar
 
 Type: Application service  
-User stories: US 01.04.01; US 01.05.01; US 01.07.01; US 02.06.01; supports US 02.04.01–US 02.04.06
+User stories: US 01.04.01; US 01.04.02; US 01.05.01; US 01.07.01; US 02.06.01; supports US 02.04.01–US 02.04.06
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
@@ -232,6 +232,7 @@ User stories: US 01.04.01; US 01.05.01; US 01.07.01; US 02.06.01; supports US 02
 | Track available and booked date ranges for a campsite. | Booking, Campsite |
 | Update calendar availability when reservations are confirmed or cancelled. | Booking |
 | Return available dates for a campsite to an entrant who has won a lottery. | Booking, Campsite |
+| Validate the selected campsite and reservation dates for a winning entrant| Booking, Campsite, LotteryEntry |
 
 
 ### 19\. Admin
@@ -387,10 +388,15 @@ User stories: US 01.01.01–US 01.01.03
 
 Type: Application Service
 
-User stories: US 01.05.01, US 01.06.01, US 01.06.02, US 01.07.01
+User stories: US 01.04.01, US 01.05.01, US 01.06.01, US 01.06.02, US 01.07.01
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
+| Create a reservation, generate a unique BookingID, and return the confirmed reservation details to the entrant. | Booking, Entrant |
 | Retrieve active reservations for a specific entrant using their entrant ID. | Booking, Entrant |
 | Retrieve past/completed reservations for a specific entrant using their entrant ID. | Booking, Entrant |
-| Process reservation cancellations initiated by an entrant using the reservation ID. | Booking, BookingCalendar |
+| Process reservation cancellations initiated by an entrant using the reservation ID | Booking, BookingCalendar |
+| Retrieve available booking dates for a campsite by querying BookingCalendar for a winning entrant. | BookingCalendar, Entrant, Campsite |
+| Present available campsites and their open date ranges to a multi-campsite lottery winner | Entrant, LotteryEntry, LotteryListing, BookingCalendar, Campsite |
+
+
