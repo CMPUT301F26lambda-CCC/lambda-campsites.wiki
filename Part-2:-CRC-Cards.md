@@ -167,7 +167,7 @@ User stories: Supports US 01.04.02; US 01.04.03; US 02.04.07; US 02.05.01
 ### 14\. LotteryService
 
 Type: Application service  
-User stories: US 01.02.01; US 01.02.02; US 02.04.01–US 02.04.07
+User stories: US 01.01.06; US 01.02.01; US 01.02.02; US 02.04.01–US 02.04.07
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
@@ -179,6 +179,7 @@ User stories: US 01.02.01; US 01.02.02; US 02.04.01–US 02.04.07
 | Check waitlist capacity when admitting an entry; an unspecified cap means no configured limit under the proposed design. | LotteryListing, LotteryEntry, PersistenceGateway |
 | Prevent duplicate entries by ensuring an entrant cannot join the same lottery listing more than once. | LotteryEntry, LotteryListing |
 | Allow an entrant to leave a lottery waiting list while entry is permitted. | LotteryEntry, LotteryListing |
+| Allow an entrant to join an active lottery from the campsite details screen. | LotteryEntry, LotteryListing |
 
 ### 15\. LotteryDrawService
 
@@ -230,6 +231,7 @@ User stories: US 01.04.01; US 01.05.01; US 01.07.01; US 02.06.01; supports US 02
 | Check whether proposed booking dates overlap confirmed occupied dates. | Booking, LotteryService |
 | Track available and booked date ranges for a campsite. | Booking, Campsite |
 | Update calendar availability when reservations are confirmed or cancelled. | Booking |
+| Return available dates for a campsite to an entrant who has won a lottery. | Booking, Campsite |
 
 
 ### 19\. Admin
@@ -380,3 +382,15 @@ User stories: US 01.01.01–US 01.01.03
 | Filters and searches campsites by location, date ranges, and guest count. | Campsite, CampsiteService |
 | Retrieves specific Campsite instances by ID or search criteria. | Campsite, CampsiteService |
 | Displays a list of campsites matching the entrant's applied filters. | Campsite, CampsiteService |
+
+### 32\.EntrantBookingService
+
+Type: Application Service
+
+User stories: US 01.05.01, US 01.06.01, US 01.06.02, US 01.07.01
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Retrieve active reservations for a specific entrant using their entrant ID. | Booking, Entrant |
+| Retrieve past/completed reservations for a specific entrant using their entrant ID. | Booking, Entrant |
+| Process reservation cancellations initiated by an entrant using the reservation ID. | Booking, BookingCalendar |
