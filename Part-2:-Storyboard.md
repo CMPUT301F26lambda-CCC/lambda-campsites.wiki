@@ -213,7 +213,7 @@ User stories: US 02.06.01
 ### 18\. BookingCalendar
 
 Type: Application service  
-User stories: US 02.06.01; supports US 02.04.01–US 02.04.06
+User stories: US 01.04.01; US 01.05.01; US 01.07.01; US 02.06.01; supports US 02.04.01–US 02.04.06
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
@@ -221,6 +221,8 @@ User stories: US 02.06.01; supports US 02.04.01–US 02.04.06
 | Retrieve bookings for the campsite and requested date range. | Booking, PersistenceGateway |
 | Return currently booked date ranges using the agreed occupied-status and date-boundary rules. | Booking |
 | Check whether proposed booking dates overlap confirmed occupied dates. | Booking, LotteryService |
+| Track available and booked date ranges for a campsite. | Booking, Campsite |
+| Update calendar availability when reservations are confirmed or cancelled. | Booking |
 
 **Added by Aarush Bhat (Admin cards):**
 
