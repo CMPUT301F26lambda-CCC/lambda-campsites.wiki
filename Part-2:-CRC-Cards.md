@@ -21,10 +21,10 @@ User stories: US 01.07.03; US 01.08.01; US 01.10.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| Load the current entrant profile using the resolved entrant identity. | DeviceIdentityService, Entrant, PersistenceGateway |
-| Validate and save changes to the entrant’s name, email, and phone number. | Entrant, PersistenceGateway |
-| Save notification preference changes. | Entrant, PersistenceGateway |
-| Delete the profile and revoke its device-to-profile association; coordinate related-data handling according to an agreed deletion policy. | Entrant, DeviceIdentityService, PersistenceGateway |
+| Load the current entrant profile using the resolved entrant identity. | DeviceIdentityService, Entrant|
+| Validate and save changes to the entrant’s name, email, and phone number. | Entrant |
+| Save notification preference changes. | Entrant |
+| Delete the profile and revoke its device-to-profile association; coordinate related-data handling according to an agreed deletion policy. | Entrant, DeviceIdentityService |
 
 ### 03\. DeviceIdentityService
 
@@ -33,10 +33,10 @@ User stories: US 01.09.01; US 01.08.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| Obtain or provision an app-scoped device credential without requesting a username and password. | PersistenceGateway |
-| Resolve a valid device credential to a stable entrant ID. | Entrant, PersistenceGateway |
+| Obtain or provision an app-scoped device credential without requesting a username and password. |  |
+| Resolve a valid device credential to a stable entrant ID. | Entrant |
 | Keep the device credential separate from the entrant’s editable contact information. | Entrant |
-| Invalidate the device association when its profile is deleted. | EntrantProfileService, PersistenceGateway |
+| Invalidate the device association when its profile is deleted. | EntrantProfileService |
 
 ### 04\. NotificationService
 
@@ -45,10 +45,9 @@ User stories: US 01.03.01; US 01.03.02; US 01.05.01; US 01.07.02; US 01.10.01; s
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| Check the entrant’s current notification preference before sending an optional app notification. | Entrant, PersistenceGateway |
+| Check the entrant’s current notification preference before sending an optional app notification. | Entrant |
 | Suppress optional notifications when the entrant has opted out. | Entrant |
-| Deliver permitted notifications through the platform notification adapter. | NotificationGateway |
-| Optionally notify selected entrants after draw results are saved; notification delivery must not determine draw success. | LotteryDrawService, NotificationGateway |
+| Optionally notify selected entrants after draw results are saved; notification delivery must not determine draw success. | LotteryDrawService|
 | Send lottery outcome notifications to entrants, informing them whether they won or they lose. | LotteryEntry, LotteryDrawService, Entrant |
 | Send reservation status notifications to entrants, confirming reservations and confirming cancellations. | Booking, Entrant |
 
@@ -61,8 +60,8 @@ User stories: US 01.11.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| Provide the app policy and community guidelines for display. | PersistenceGateway |
-| Expose policy title, content, and version or last-updated information if the project supplies it. | PersistenceGateway |
+| Provide the app policy and community guidelines for display. |  |
+| Expose policy title, content, and version or last-updated information if the project supplies it. |  |
 
 ### 06\. CampsiteOwner
 
@@ -99,10 +98,10 @@ User stories: US 01.12.01; US 02.01.01–US 02.01.04; US 02.03.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| Register a campsite with its supplied details and authenticated owner ID. | CampsiteOwner, Campsite, PersistenceGateway |
-| Verify ownership before saving campsite changes. | CampsiteOwner, Campsite, PersistenceGateway |
-| Retrieve campsite details by ID and return a clear unavailable result for an invalid or removed campsite. | Campsite, PersistenceGateway |
-| Retrieve all campsites associated with the current owner. | CampsiteOwner, PersistenceGateway |
+| Register a campsite with its supplied details and authenticated owner ID. | CampsiteOwner, Campsite |
+| Verify ownership before saving campsite changes. | CampsiteOwner, Campsite |
+| Retrieve campsite details by ID and return a clear unavailable result for an invalid or removed campsite. | Campsite |
+| Retrieve all campsites associated with the current owner. | CampsiteOwner |
 | Create or retrieve the campsite’s promotional QR representation after registration. | QRCodeService, Campsite |
 
 ### 09\. QRCodeService
@@ -136,8 +135,8 @@ User stories: US 01.13.01
 | :---- | :---- |
 | Resolve the current entrant and verify that the target campsite exists. | DeviceIdentityService, CampsiteService |
 | Create and validate a campsite rating. | Rating, Entrant, Campsite |
-| Save the rating and return the submission result. | Rating, PersistenceGateway |
-| Apply the agreed repeat-rating rule without assuming whether repeat ratings are permitted. | PersistenceGateway |
+| Save the rating and return the submission result. | Rating |
+| Apply the agreed repeat-rating rule without assuming whether repeat ratings are permitted. |  |
 
 ### 12\. LotteryListing
 
@@ -150,7 +149,7 @@ User stories: US 02.04.01–US 02.04.07; US 02.05.01
 | Hold registration start/end, booking start/end, number of winners, and optional waitlist capacity. | LotteryService |
 | Validate ordered date ranges, a positive winner count, and a nonnegative waitlist capacity when specified. | LotteryService |
 | Determine whether registration is open and whether its closing time has passed. | Clock, LotteryEntry |
-| Track listing/draw state and the recorded draw identifier to prevent repeated draws. | LotteryDrawService, PersistenceGateway |
+| Track listing/draw state and the recorded draw identifier to prevent repeated draws. | LotteryDrawService |
 
 ### 13\. LotteryEntry
 
@@ -175,8 +174,8 @@ User stories: US 01.01.06; US 01.02.01; US 01.02.02; US 02.04.01–US 02.04.07
 | Set and validate registration dates, booking dates, winner count, and optional waitlist capacity. | LotteryListing |
 | Check ownership and permitted state before updating a listing. | CampsiteOwner, LotteryListing |
 | Validate availability of the listed campsites for the proposed booking period under the agreed overlap policy. | BookingCalendar, Campsite |
-| Persist the listing and expose eligible closed listings to the draw process. | PersistenceGateway, LotteryDrawService |
-| Check waitlist capacity when admitting an entry; an unspecified cap means no configured limit under the proposed design. | LotteryListing, LotteryEntry, PersistenceGateway |
+| Persist the listing and expose eligible closed listings to the draw process. | , LotteryDrawService |
+| Check waitlist capacity when admitting an entry; an unspecified cap means no configured limit under the proposed design. | LotteryListing, LotteryEntry |
 | Prevent duplicate entries by ensuring an entrant cannot join the same lottery listing more than once. | LotteryEntry, LotteryListing |
 | Allow an entrant to leave a lottery waiting list while entry is permitted. | LotteryEntry, LotteryListing |
 | Allow an entrant to join an active lottery from the campsite details screen. | LotteryEntry, LotteryListing |
@@ -188,10 +187,10 @@ User stories: US 02.05.01; uses US 02.04.05
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| Find listings whose registration period has ended and that have not already completed a draw. | Clock, LotteryListing, PersistenceGateway |
-| Claim a listing for drawing atomically so concurrent or repeated scheduler runs cannot draw it twice. | PersistenceGateway, LotteryListing |
+| Find listings whose registration period has ended and that have not already completed a draw. | Clock, LotteryListing |
+| Claim a listing for drawing atomically so concurrent or repeated scheduler runs cannot draw it twice. | , LotteryListing |
 | Load eligible entries and randomly select without replacement up to the configured winner count. | LotteryEntry, LotteryListing, RandomSource |
-| Persist selected entries, other entry outcomes, and completed draw state atomically. | LotteryEntry, LotteryListing, PersistenceGateway |
+| Persist selected entries, other entry outcomes, and completed draw state atomically. | LotteryEntry, LotteryListing |
 | Return a consistent result when fewer eligible entries exist than requested winners. | LotteryListing, LotteryEntry |
 | Optionally request permitted winner notifications after the draw commits; do not create confirmed bookings unless an explicit allocation/acceptance rule requires it. | NotificationService |
 
@@ -203,7 +202,7 @@ User stories: US 02.05.01
 | Responsibilities | Collaborators |
 | :---- | :---- |
 | Trigger due-draw processing without requiring the owner to open the app or press a draw button. | LotteryDrawService, Clock |
-| Repeat due-listing checks and safely retry interrupted work using persisted draw state. | LotteryDrawService, PersistenceGateway |
+| Repeat due-listing checks and safely retry interrupted work using persisted draw state. | LotteryDrawService |
 | Run in a backend or another reliable scheduling environment rather than depending only on an open client app. | LotteryDrawService |
 
 ### 17\. Booking
@@ -226,7 +225,7 @@ User stories: US 01.04.01; US 01.04.02; US 01.05.01; US 01.07.01; US 02.06.01; s
 | Responsibilities | Collaborators |
 | :---- | :---- |
 | Verify the requesting owner owns the campsite before exposing its owner booking view. | CampsiteOwner, CampsiteService |
-| Retrieve bookings for the campsite and requested date range. | Booking, PersistenceGateway |
+| Retrieve bookings for the campsite and requested date range. | Booking |
 | Return currently booked date ranges using the agreed occupied-status and date-boundary rules. | Booking |
 | Check whether proposed booking dates overlap confirmed occupied dates. | Booking, LotteryService |
 | Track available and booked date ranges for a campsite. | Booking, Campsite |
@@ -242,7 +241,7 @@ User stories: US 03.11.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| Maintain a stable admin identity used to authorize moderation actions. | PersistenceGateway |
+| Maintain a stable admin identity used to authorize moderation actions. |  |
 | Hold admin privileges alongside an existing owner or entrant role on the same profile. | ProfileModerationService |
 
 ### 20\. ProfileModerationService
@@ -252,9 +251,9 @@ User stories: US 03.02.01; US 03.05.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| List every registered profile with name and role, kept current with Firestore. | PersistenceGateway |
+| List every registered profile with name and role, kept current with Firestore. |  |
 | Open a selected profile to view its full details. | Entrant, CampsiteOwner |
-| Remove a selected profile after confirmation, deleting it from Firestore. | PersistenceGateway |
+| Remove a selected profile after confirmation, deleting it from Firestore. |  |
 | Warn before removing a campsite owner profile that still has active campsites. | CampsiteOwner, CampsiteModerationService |
 
 ### 21\. CampsiteModerationService
@@ -264,9 +263,9 @@ User stories: US 03.01.01; US 03.04.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| List every registered campsite with name, owner, and location, kept current with Firestore. | Campsite, PersistenceGateway |
+| List every registered campsite with name, owner, and location, kept current with Firestore. | Campsite |
 | Open a selected campsite to view its full details. | Campsite |
-| Remove a selected campsite after confirmation so it no longer appears in search or browse results. | PersistenceGateway |
+| Remove a selected campsite after confirmation so it no longer appears in search or browse results. |  |
 | Warn before removing a campsite with an active lottery or active reservations, then notify its entrants and owner. | LotteryListing, Booking, NotificationService |
 
 ### 22\. OwnerModerationService
@@ -276,7 +275,7 @@ User stories: US 03.07.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| Remove a campsite owner for a policy violation after confirmation. | CampsiteOwner, PersistenceGateway |
+| Remove a campsite owner for a policy violation after confirmation. | CampsiteOwner |
 | Unpublish or remove all campsites belonging to a removed owner. | CampsiteModerationService |
 | Notify entrants with an active lottery entry or reservation tied to a removed owner’s campsite. | NotificationService |
 
@@ -287,9 +286,9 @@ User stories: US 03.03.01; US 03.06.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| List every uploaded image, including campsite promo images and profile images, kept current as images are uploaded or removed. | PersistenceGateway |
+| List every uploaded image, including campsite promo images and profile images, kept current as images are uploaded or removed. |  |
 | Identify which campsite or profile an image belongs to. | Campsite, Entrant, CampsiteOwner |
-| Remove a selected image after confirmation, deleting it from storage and clearing the reference that used it. | PersistenceGateway |
+| Remove a selected image after confirmation, deleting it from storage and clearing the reference that used it. |  |
 | Fall back to a default placeholder image after a removal. | Campsite, EntrantProfileService |
 
 ### 24\. NotificationLogService
@@ -299,9 +298,9 @@ User stories: US 03.08.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| List every notification sent in the app, across entrants and owners, kept current as new notifications are sent. | NotificationService, PersistenceGateway |
+| List every notification sent in the app, across entrants and owners, kept current as new notifications are sent. | NotificationService |
 | Show the recipient, content, and date and time sent for each log entry. | NotificationService |
-| Search or filter the log by recipient. | PersistenceGateway |
+| Search or filter the log by recipient. |  |
 
 ### 25\. MessageLogService
 
@@ -310,9 +309,9 @@ User stories: US 03.12.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| List every message sent from a campsite owner to an entrant, kept current as new messages are sent. | PersistenceGateway |
-| Show the sender, recipient, content, and date and time sent for each log entry. | PersistenceGateway |
-| Search or filter the log by sender or recipient. | PersistenceGateway |
+| List every message sent from a campsite owner to an entrant, kept current as new messages are sent. |  |
+| Show the sender, recipient, content, and date and time sent for each log entry. |  |
+| Search or filter the log by sender or recipient. |  |
 
 
 ### 26\. ReservationService
@@ -322,11 +321,11 @@ User stories: US 02.07.01–US 02.07.03; US 02.08.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| List active reservations for all campsites an owner owns, excluding past, cancelled, and rejected ones. | Booking, PersistenceGateway |
-| List past reservations for all campsites an owner owns, limited to completed ones. | Booking, PersistenceGateway |
-| List cancelled reservations for all campsites an owner owns, keeping them listed after their dates reopen. | Booking, PersistenceGateway |
+| List active reservations for all campsites an owner owns, excluding past, cancelled, and rejected ones. | Booking |
+| List past reservations for all campsites an owner owns, limited to completed ones. | Booking |
+| List cancelled reservations for all campsites an owner owns, keeping them listed after their dates reopen. | Booking |
 | Open a selected reservation to show its full details. | Booking |
-| Reject an active reservation after confirmation, freeing its booked dates unless another reservation covers them. | Booking, PersistenceGateway |
+| Reject an active reservation after confirmation, freeing its booked dates unless another reservation covers them. | Booking |
 | Notify the entrant that their reservation was rejected. | NotificationService |
 
 ### 27\. WaitingListService
@@ -348,7 +347,7 @@ User stories: US 02.10.02
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| List every notification an owner has sent, newest first. | NotificationService, PersistenceGateway |
+| List every notification an owner has sent, newest first. | NotificationService |
 | Open a sent notification to show its full message and recipient details. | NotificationService |
 
 ### 29\. CampsitePolicy
@@ -368,8 +367,8 @@ User stories: US 02.12.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| Send a message from a campsite owner to the entrant associated with a reservation. | Booking, Entrant, PersistenceGateway |
-| List the message history between an owner and an entrant for a reservation, visible to both of them. | PersistenceGateway |
+| Send a message from a campsite owner to the entrant associated with a reservation. | Booking, Entrant |
+| List the message history between an owner and an entrant for a reservation, visible to both of them. |  |
 | Restrict message access to only the campsite owner and entrant tied to that reservation. | Booking |
 
 ### 31\. CampsiteList
