@@ -155,18 +155,19 @@ User stories: US 02.04.01–US 02.04.07; US 02.05.01
 ### 13\. LotteryEntry
 
 Type: Entity supporting the draw  
-User stories: Supports US 02.04.07; US 02.05.01
+User stories: Supports US 01.04.02; US 01.04.03; US 02.04.07; US 02.05.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
 | Associate an entrant with a lottery listing and retain its entry timestamp. | Entrant, LotteryListing |
 | Represent entry state such as waiting, selected, or not selected. | LotteryDrawService |
 | Expose the entry information needed to apply the agreed draw eligibility rules. | LotteryDrawService |
+| Track a selected entrant's decision to accept or decline the lottery win. | Entrant, LotteryListing |
 
 ### 14\. LotteryService
 
 Type: Application service  
-User stories: US 02.04.01–US 02.04.07
+User stories: US 01.02.01; US 01.02.02; US 02.04.01–US 02.04.07
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
@@ -176,6 +177,8 @@ User stories: US 02.04.01–US 02.04.07
 | Validate availability of the listed campsites for the proposed booking period under the agreed overlap policy. | BookingCalendar, Campsite |
 | Persist the listing and expose eligible closed listings to the draw process. | PersistenceGateway, LotteryDrawService |
 | Check waitlist capacity when admitting an entry; an unspecified cap means no configured limit under the proposed design. | LotteryListing, LotteryEntry, PersistenceGateway |
+| Prevent duplicate entries by ensuring an entrant cannot join the same lottery listing more than once. | LotteryEntry, LotteryListing |
+| Allow an entrant to leave a lottery waiting list while entry is permitted. | LotteryEntry, LotteryListing |
 
 ### 15\. LotteryDrawService
 
@@ -228,7 +231,6 @@ User stories: US 01.04.01; US 01.05.01; US 01.07.01; US 02.06.01; supports US 02
 | Track available and booked date ranges for a campsite. | Booking, Campsite |
 | Update calendar availability when reservations are confirmed or cancelled. | Booking |
 
-**Added by Aarush Bhat (Admin cards):**
 
 ### 19\. Admin
 
@@ -309,7 +311,6 @@ User stories: US 03.12.01
 | Show the sender, recipient, content, and date and time sent for each log entry. | PersistenceGateway |
 | Search or filter the log by sender or recipient. | PersistenceGateway |
 
-**Added by Aarush Bhat (Owner reservation/messaging cards):**
 
 ### 26\. ReservationService
 
