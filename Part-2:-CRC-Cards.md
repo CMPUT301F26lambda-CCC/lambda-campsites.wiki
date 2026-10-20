@@ -41,7 +41,7 @@ User stories: US 01.09.01; US 01.08.01
 ### 04\. NotificationService
 
 Type: Application service  
-User stories: US 01.03.01; US 01.03.02; US 01.05.01; US 01.07.02; US 01.10.01; supports US 02.05.01
+User stories: US 01.03.01; US 01.03.02; US 01.05.02; US 01.07.02; US 01.10.01; supports US 02.05.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
@@ -49,7 +49,7 @@ User stories: US 01.03.01; US 01.03.02; US 01.05.01; US 01.07.02; US 01.10.01; s
 | Suppress optional notifications when the entrant has opted out. | Entrant |
 | Optionally notify selected entrants after draw results are saved; notification delivery must not determine draw success. | LotteryDrawService|
 | Send lottery outcome notifications to entrants, informing them whether they won or they lose. | LotteryEntry, LotteryDrawService, Entrant |
-| Send reservation status notifications to entrants, confirming reservations and confirming cancellations. | Booking, Entrant |
+| Send reservation status notification or downloadable CSV receipts to entrants, confirming reservations and confirming cancellations. | Booking, Entrant |
 
 ### 
 
@@ -387,7 +387,7 @@ User stories: US 01.01.01–US 01.01.03
 
 Type: Application Service
 
-User stories: US 01.04.01, US 01.05.01, US 01.06.01, US 01.06.02, US 01.07.01
+User stories: US 01.04.01,US 01.04.02,US 01.04.03, US 01.05.01, US 01.06.01, US 01.06.02, US 01.07.01
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
@@ -397,5 +397,5 @@ User stories: US 01.04.01, US 01.05.01, US 01.06.01, US 01.06.02, US 01.07.01
 | Process reservation cancellations initiated by an entrant using the reservation ID | Booking, BookingCalendar |
 | Retrieve available booking dates for a campsite by querying BookingCalendar for a winning entrant. | BookingCalendar, Entrant, Campsite |
 | Present available campsites and their open date ranges to a multi-campsite lottery winner | Entrant, LotteryEntry, LotteryListing, BookingCalendar, Campsite |
-
+|Allow a winning entrant to decline a reservation if they change their mind|LotteryEntry, LotteryListing|
 
