@@ -174,7 +174,7 @@ User stories: US 01.01.06; US 01.02.01; US 01.02.02; US 02.04.01–US 02.04.07
 | Set and validate registration dates, booking dates, winner count, and optional waitlist capacity. | LotteryListing |
 | Check ownership and permitted state before updating a listing. | CampsiteOwner, LotteryListing |
 | Validate availability of the listed campsites for the proposed booking period under the agreed overlap policy. | BookingCalendar, Campsite |
-| Persist the listing and expose eligible closed listings to the draw process. | , LotteryDrawService |
+| Persist the listing and expose eligible closed listings to the draw process. |  LotteryDrawService |
 | Check waitlist capacity when admitting an entry; an unspecified cap means no configured limit under the proposed design. | LotteryListing, LotteryEntry |
 | Prevent duplicate entries by ensuring an entrant cannot join the same lottery listing more than once. | LotteryEntry, LotteryListing |
 | Allow an entrant to leave a lottery waiting list while entry is permitted. | LotteryEntry, LotteryListing |
@@ -188,7 +188,7 @@ User stories: US 02.05.01; uses US 02.04.05
 | Responsibilities | Collaborators |
 | :---- | :---- |
 | Find listings whose registration period has ended and that have not already completed a draw. | Clock, LotteryListing |
-| Claim a listing for drawing atomically so concurrent or repeated scheduler runs cannot draw it twice. | , LotteryListing |
+| Claim a listing for drawing atomically so concurrent or repeated scheduler runs cannot draw it twice. | LotteryListing |
 | Load eligible entries and randomly select without replacement up to the configured winner count. | LotteryEntry, LotteryListing, RandomSource |
 | Persist selected entries, other entry outcomes, and completed draw state atomically. | LotteryEntry, LotteryListing |
 | Return a consistent result when fewer eligible entries exist than requested winners. | LotteryListing, LotteryEntry |
@@ -391,7 +391,7 @@ User stories: US 01.04.01,US 01.04.02,US 01.04.03, US 01.05.01, US 01.06.01, US 
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Create a reservation, generate a unique BookingID, and return the confirmed reservation details to the entrant. | Booking, Entrant, NotificationService |
+| Create a reservation, generate a unique BookingID, and return the confirmed reservation details to the entrant. | Booking, Entrant, NotificationService, BookingCalendar |
 | Retrieve active reservations for a specific entrant using their entrant ID. | Booking, Entrant |
 | Retrieve past/completed reservations for a specific entrant using their entrant ID. | Booking, Entrant |
 | Process reservation cancellations initiated by an entrant using the reservation ID | Booking, BookingCalendar, NotificationService |
