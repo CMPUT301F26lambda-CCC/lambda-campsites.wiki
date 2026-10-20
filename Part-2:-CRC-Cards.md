@@ -231,7 +231,7 @@ User stories: US 01.04.01; US 01.04.02; US 01.05.01; US 01.07.01; US 02.06.01; s
 | Track available and booked date ranges for a campsite. | Booking, Campsite |
 | Update calendar availability when reservations are confirmed or cancelled. | Booking |
 | Return available dates for a campsite to an entrant who has won a lottery. | Booking, Campsite |
-| Validate the selected campsite and reservation dates for a winning entrant| Booking, Campsite, LotteryEntry |
+| Validate the selected campsite and reservation dates for a winning entrant| Booking, Campsite |
 
 
 ### 19\. Admin
@@ -391,10 +391,10 @@ User stories: US 01.04.01,US 01.04.02,US 01.04.03, US 01.05.01, US 01.06.01, US 
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Create a reservation, generate a unique BookingID, and return the confirmed reservation details to the entrant. | Booking, Entrant |
+| Create a reservation, generate a unique BookingID, and return the confirmed reservation details to the entrant. | Booking, Entrant, NotificationService |
 | Retrieve active reservations for a specific entrant using their entrant ID. | Booking, Entrant |
 | Retrieve past/completed reservations for a specific entrant using their entrant ID. | Booking, Entrant |
-| Process reservation cancellations initiated by an entrant using the reservation ID | Booking, BookingCalendar |
+| Process reservation cancellations initiated by an entrant using the reservation ID | Booking, BookingCalendar, NotificationService |
 | Retrieve available booking dates for a campsite by querying BookingCalendar for a winning entrant. | BookingCalendar, Entrant, Campsite |
 | Present available campsites and their open date ranges to a multi-campsite lottery winner | Entrant, LotteryEntry, LotteryListing, BookingCalendar, Campsite |
 |Allow a winning entrant to decline a reservation if they change their mind|LotteryEntry, LotteryListing|
