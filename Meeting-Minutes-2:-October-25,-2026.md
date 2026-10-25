@@ -17,5 +17,5 @@ The team planned the next stage of the project: Git and contribution docs, sprin
 | 4 | Plan the UML and MVC structure and write a doc on how the whole architecture works | Sashreek, Sreeman | |
 | 5 | Write the starting boilerplate code | Sashreek, Sreeman | After item 4 |
 | 6 | Set up a basic CI/CD pipeline for testing | Sashreek, Lalith | After item 5 |
-| 7 | Write the testing docs | Sashreek | |
+| 7 | Write the testing docs | Sashreek, Aarush  | |
 | 8 | Write the accessibility documentation | Aarush | |
