@@ -1,5 +1,5 @@
 **Date:** October 25, 2026, 10:00 AM
-**Attendees:** name, name, name
+
 
 ## Summary
 The team planned the next stage of the project: Git and contribution docs, sprint setup, the wow factor stories, accessibility, the app architecture, and then starter code, a CI/CD pipeline and testing docs.
