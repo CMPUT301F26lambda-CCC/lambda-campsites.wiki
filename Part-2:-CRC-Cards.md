@@ -13,6 +13,11 @@ User stories: US 01.07.03–US 01.10.01; US 01.13.01
 | Hold editable name, email address, and phone number. | EntrantProfileService |
 | Hold the notification opt-out preference. | NotificationService |
 | Identify the entrant associated with a rating or lottery entry. | Rating, LotteryEntry |
+| Maintain the entrant's notification token when push notifications are enabled.|NotificationService|
+--
+
+
+
 
 ### 02\. EntrantProfileService
 
@@ -25,6 +30,15 @@ User stories: US 01.07.03; US 01.08.01; US 01.10.01
 | Validate and save changes to the entrant’s name, email, and phone number. | Entrant |
 | Save notification preference changes. | Entrant |
 | Delete the profile and revoke its device-to-profile association; coordinate related-data handling according to an agreed deletion policy. | Entrant, DeviceIdentityService |
+|Save the entrant's agreement to the current app policy version.|Entrant, AppPolicy|
+--
+
+
+
+--
+
+
+
 
 ### 03\. DeviceIdentityService
 
