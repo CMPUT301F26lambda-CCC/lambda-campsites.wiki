@@ -14,8 +14,6 @@ User stories: US 01.07.03–US 01.10.01; US 01.13.01
 | Hold the notification opt-out preference. | NotificationService |
 | Identify the entrant associated with a rating or lottery entry. | Rating, LotteryEntry |
 | Maintain the entrant's notification token when push notifications are enabled.|NotificationService|
---
-
 
 
 
@@ -31,12 +29,6 @@ User stories: US 01.07.03; US 01.08.01; US 01.10.01
 | Save notification preference changes. | Entrant |
 | Delete the profile and revoke its device-to-profile association; coordinate related-data handling according to an agreed deletion policy. | Entrant, DeviceIdentityService |
 |Save the entrant's agreement to the current app policy version.|Entrant, AppPolicy|
---
-
-
-
---
-
 
 
 
@@ -64,8 +56,8 @@ User stories: US 01.03.01; US 01.03.02; US 01.05.02; US 01.07.02; US 01.10.01; s
 | Optionally notify selected entrants after draw results are saved; notification delivery must not determine draw success. | LotteryDrawService|
 | Send lottery outcome notifications to entrants, informing them whether they won or they lose. | LotteryEntry, LotteryDrawService, Entrant |
 | Send reservation status notification or downloadable CSV receipts to entrants, confirming reservations and confirming cancellations. | Booking, Entrant |
+| Send push notifications for new messages when permitted.| Conversation, Message, Entrant |
 
-### 
 
 ### 05\. AppPolicy
 
@@ -104,6 +96,9 @@ User stories: US 01.01.04; US 01.01.05; US 02.01.01–US 02.01.04; US 02.02.01; 
 | Identify the campsite referenced by bookings, ratings, and lottery listings. | Booking, Rating, LotteryListing |
 | Provide campsite summary information, including name, location, maximum occupancy, and rating. | CampsiteList, Rating |
 | Provide detailed campsite information when an entrant opens a campsite. | CampsiteService |
+| Maintain the campsite's average rating. | Rating |
+| Maintain the campsite's availability information. | Availability|
+
 
 ### 08\. CampsiteService
 
@@ -129,6 +124,7 @@ User stories: US 01.12.01; US 02.02.01
 | Use the unique campsite ID to keep QR destinations distinct between campsites. | Campsite |
 | Decode scanned promotional QR content and validate that it is a supported campsite link. | QRCodeScanner |
 | Resolve the scanned campsite reference and request its current details. | CampsiteService |
+| Check whether scanned QR content belongs to the application. | Campsite |
 
 ### 10\. Rating
 
@@ -139,8 +135,65 @@ User stories: US 01.13.01
 | :---- | :---- |
 | Hold a rating ID, campsite ID, entrant ID, score, and submission time. | Entrant, Campsite |
 | Validate the score against the project’s configured rating scale. | RatingService |
+| Determine whether an entrant is eligible to rate a campsite | Booking |
 
-### 11\. RatingService
+### 11\. Message
+
+Type: Entity    
+User stories: US 02.12.01
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Maintain a unique message ID, sender ID, message text, and timestamp. | Entrant
+| Track whether the message has been successfully sent. | MessagingService
+| Retry sending a message if the previous attempt failed. | MessagingService
+| Associate the message with its conversation. | Conversation
+
+
+### 12\. Conversation
+
+Type: Entity  
+User stories: US 02.12.01
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Maintain a unique conversation ID and associate the conversation with a reservation. | Booking
+| Identify the entrant and campsite owner participating in the conversation. | Entrant, CampsiteOwner
+| Maintain the messages belonging to the conversation. | Message
+| Record the timestamp of the most recent message. | Message|
+
+
+### 13\. Notification
+
+Type: Entity                          
+User stories: US 01.03.01, US 01.03.02, US 01.05.02, US 01.07.02, US 01.10.01, US 02.10.02, US 03.08.01; supports US 02.05.01
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Maintain a unique notification ID and identify the recipient and sender. | Entrant | 
+| Store the notification type and message text. | NotificationService |
+| Record the date and time the notification was sent. | NotificationService |
+| Track whether the notification has been read. | Entrant |
+| Associate the notification with the relevant lottery or reservation. | LotteryListing, Booking |
+
+
+### 14\. Availability
+
+Type: Entity
+
+User stories: US 01.04.01, US 01.04.02, US 01.05.01, US 01.07.01, US 02.06.01
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Maintain the campsite's season start and season end dates. | Campsite |
+| Maintain the set of booked nights for the campsite. | Booking |
+| Retrieve the available nights within a specified date range. | Booking |
+| Check whether a requested check-in and check-out date range is available. | Booking |
+| Book the nights between the specified check-in and check-out dates. | Booking |
+| Release booked nights between the specified check-in and check-out dates. | Booking |
+| Retrieve the booked nights for a specified month. | Booking |
+
+### 15\. RatingService
 
 Type: Application service  
 User stories: US 01.13.01
@@ -152,7 +205,7 @@ User stories: US 01.13.01
 | Save the rating and return the submission result. | Rating |
 | Apply the agreed repeat-rating rule without assuming whether repeat ratings are permitted. |  |
 
-### 12\. LotteryListing
+### 16\. LotteryListing
 
 Type: Entity  
 User stories: US 02.04.01–US 02.04.07; US 02.05.01
@@ -165,7 +218,7 @@ User stories: US 02.04.01–US 02.04.07; US 02.05.01
 | Determine whether registration is open and whether its closing time has passed. | Clock, LotteryEntry |
 | Track listing/draw state and the recorded draw identifier to prevent repeated draws. | LotteryDrawService |
 
-### 13\. LotteryEntry
+### 17\. LotteryEntry
 
 Type: Entity supporting the draw  
 User stories: Supports US 01.04.02; US 01.04.03; US 02.04.07; US 02.05.01
@@ -177,7 +230,7 @@ User stories: Supports US 01.04.02; US 01.04.03; US 02.04.07; US 02.05.01
 | Expose the entry information needed to apply the agreed draw eligibility rules. | LotteryDrawService |
 | Track a selected entrant's decision to accept or decline the lottery win. | Entrant, LotteryListing |
 
-### 14\. LotteryService
+### 18\. LotteryService
 
 Type: Application service  
 User stories: US 01.01.06; US 01.02.01; US 01.02.02; US 02.04.01–US 02.04.07
@@ -194,7 +247,7 @@ User stories: US 01.01.06; US 01.02.01; US 01.02.02; US 02.04.01–US 02.04.07
 | Allow an entrant to leave a lottery waiting list while entry is permitted. | LotteryEntry, LotteryListing |
 | Allow an entrant to join an active lottery from the campsite details screen. | LotteryEntry, LotteryListing |
 
-### 15\. LotteryDrawService
+### 19\. LotteryDrawService
 
 Type: Application service  
 User stories: US 02.05.01; uses US 02.04.05
@@ -208,7 +261,7 @@ User stories: US 02.05.01; uses US 02.04.05
 | Return a consistent result when fewer eligible entries exist than requested winners. | LotteryListing, LotteryEntry |
 | Optionally request permitted winner notifications after the draw commits; do not create confirmed bookings unless an explicit allocation/acceptance rule requires it. | NotificationService |
 
-### 16\. LotteryDrawScheduler
+### 20\. LotteryDrawScheduler
 
 Type: Background coordinator  
 User stories: US 02.05.01
@@ -219,7 +272,7 @@ User stories: US 02.05.01
 | Repeat due-listing checks and safely retry interrupted work using persisted draw state. | LotteryDrawService |
 | Run in a backend or another reliable scheduling environment rather than depending only on an open client app. | LotteryDrawService |
 
-### 17\. Booking
+### 21\. Booking
 
 Type: Entity supporting booked-date viewing  
 User stories: US 02.06.01
@@ -231,7 +284,7 @@ User stories: US 02.06.01
 | Identify whether the booking represents confirmed occupied dates under the agreed booking-status rules. | BookingCalendar |
 | Validate its date range. | BookingCalendar |
 
-### 18\. BookingCalendar
+### 22\. BookingCalendar
 
 Type: Application service  
 User stories: US 01.04.01; US 01.04.02; US 01.05.01; US 01.07.01; US 02.06.01; supports US 02.04.01–US 02.04.06
@@ -248,7 +301,7 @@ User stories: US 01.04.01; US 01.04.02; US 01.05.01; US 01.07.01; US 02.06.01; s
 | Validate the selected campsite and reservation dates for a winning entrant| Booking, Campsite |
 
 
-### 19\. Admin
+### 23\. Admin
 
 Type: Entity  
 User stories: US 03.11.01
@@ -258,7 +311,7 @@ User stories: US 03.11.01
 | Maintain a stable admin identity used to authorize moderation actions. |  |
 | Hold admin privileges alongside an existing owner or entrant role on the same profile. | ProfileModerationService |
 
-### 20\. ProfileModerationService
+### 24\. ProfileModerationService
 
 Type: Application service  
 User stories: US 03.02.01; US 03.05.01
@@ -270,7 +323,7 @@ User stories: US 03.02.01; US 03.05.01
 | Remove a selected profile after confirmation, deleting it from Firestore. |  |
 | Warn before removing a campsite owner profile that still has active campsites. | CampsiteOwner, CampsiteModerationService |
 
-### 21\. CampsiteModerationService
+### 25\. CampsiteModerationService
 
 Type: Application service  
 User stories: US 03.01.01; US 03.04.01
@@ -282,7 +335,7 @@ User stories: US 03.01.01; US 03.04.01
 | Remove a selected campsite after confirmation so it no longer appears in search or browse results. |  |
 | Warn before removing a campsite with an active lottery or active reservations, then notify its entrants and owner. | LotteryListing, Booking, NotificationService |
 
-### 22\. OwnerModerationService
+### 26\. OwnerModerationService
 
 Type: Application service  
 User stories: US 03.07.01
@@ -293,7 +346,7 @@ User stories: US 03.07.01
 | Unpublish or remove all campsites belonging to a removed owner. | CampsiteModerationService |
 | Notify entrants with an active lottery entry or reservation tied to a removed owner’s campsite. | NotificationService |
 
-### 23\. ImageModerationService
+### 27\. ImageModerationService
 
 Type: Application service  
 User stories: US 03.03.01; US 03.06.01
@@ -305,7 +358,7 @@ User stories: US 03.03.01; US 03.06.01
 | Remove a selected image after confirmation, deleting it from storage and clearing the reference that used it. |  |
 | Fall back to a default placeholder image after a removal. | Campsite, EntrantProfileService |
 
-### 24\. NotificationLogService
+### 28\. NotificationLogService
 
 Type: Application service  
 User stories: US 03.08.01
@@ -316,7 +369,7 @@ User stories: US 03.08.01
 | Show the recipient, content, and date and time sent for each log entry. | NotificationService |
 | Search or filter the log by recipient. |  |
 
-### 25\. MessageLogService
+### 29\. MessageLogService
 
 Type: Application service  
 User stories: US 03.12.01
@@ -328,7 +381,7 @@ User stories: US 03.12.01
 | Search or filter the log by sender or recipient. |  |
 
 
-### 26\. ReservationService
+### 30\. ReservationService
 
 Type: Application service  
 User stories: US 02.07.01–US 02.07.03; US 02.08.01
@@ -342,7 +395,7 @@ User stories: US 02.07.01–US 02.07.03; US 02.08.01
 | Reject an active reservation after confirmation, freeing its booked dates unless another reservation covers them. | Booking |
 | Notify the entrant that their reservation was rejected. | NotificationService |
 
-### 27\. WaitingListService
+### 31\. WaitingListService
 
 Type: Application service  
 User stories: US 02.09.01; US 02.10.01
@@ -354,7 +407,7 @@ User stories: US 02.09.01; US 02.10.01
 | Send a notification message to every entrant on a selected lottery’s waiting list. | NotificationService |
 | Skip waiting-list entrants who have opted out of notifications. | Entrant, NotificationService |
 
-### 28\. OwnerNotificationLogService
+### 32\. OwnerNotificationLogService
 
 Type: Application service  
 User stories: US 02.10.02
@@ -364,7 +417,7 @@ User stories: US 02.10.02
 | List every notification an owner has sent, newest first. | NotificationService |
 | Open a sent notification to show its full message and recipient details. | NotificationService |
 
-### 29\. CampsitePolicy
+### 33\. CampsitePolicy
 
 Type: Content entity  
 User stories: US 02.11.01
@@ -374,7 +427,7 @@ User stories: US 02.11.01
 | Hold the rules and policies text provided by a campsite’s owner. | Campsite |
 | Record an entrant’s acknowledgment of the rules alongside their reservation. | Booking |
 
-### 30\. MessagingService
+### 34\. MessagingService
 
 Type: Application service  
 User stories: US 02.12.01
@@ -385,7 +438,7 @@ User stories: US 02.12.01
 | List the message history between an owner and an entrant for a reservation, visible to both of them. |  |
 | Restrict message access to only the campsite owner and entrant tied to that reservation. | Booking |
 
-### 31\. CampsiteList
+### 35\. CampsiteList
 
 Type: Entity  
 User stories: US 01.01.01–US 01.01.03
@@ -397,9 +450,9 @@ User stories: US 01.01.01–US 01.01.03
 | Retrieves specific Campsite instances by ID or search criteria. | Campsite, CampsiteService |
 | Displays a list of campsites matching the entrant's applied filters. | Campsite, CampsiteService |
 
-### 32\.EntrantBookingService
+### 36\. EntrantBookingService
 
-Type: Application Service
+Type: Application Service        
 
 User stories: US 01.04.01,US 01.04.02,US 01.04.03, US 01.05.01, US 01.06.01, US 01.06.02, US 01.07.01
 
