@@ -14,8 +14,7 @@ User stories: US 01.07.03–US 01.10.01; US 01.13.01
 | Hold the notification opt-out preference. | NotificationService |
 | Identify the entrant associated with a rating or lottery entry. | Rating, LotteryEntry |
 | Maintain the entrant's notification token when push notifications are enabled.|NotificationService|
-
-
+| Maintain the reference to the entrant's profile image | Image |
 
 ### 02\. EntrantProfileService
 
@@ -28,7 +27,7 @@ User stories: US 01.07.03; US 01.08.01; US 01.10.01
 | Validate and save changes to the entrant’s name, email, and phone number. | Entrant |
 | Save notification preference changes. | Entrant |
 | Delete the profile and revoke its device-to-profile association; coordinate related-data handling according to an agreed deletion policy. | Entrant, DeviceIdentityService |
-|Save the entrant's agreement to the current app policy version.|Entrant, AppPolicy|
+| Save the entrant's agreement to the current app policy version.|Entrant, AppPolicy |
 
 
 
@@ -98,7 +97,7 @@ User stories: US 01.01.04; US 01.01.05; US 02.01.01–US 02.01.04; US 02.02.01; 
 | Provide detailed campsite information when an entrant opens a campsite. | CampsiteService |
 | Maintain the campsite's average rating. | Rating |
 | Maintain the campsite's availability information. | Availability|
-
+| Maintain the reference to the campsite's promo image | Image |
 
 ### 08\. CampsiteService
 
@@ -286,6 +285,9 @@ User stories: US 02.06.01
 | Hold an entrant reference when the booking workflow provides one. | Entrant |
 | Identify whether the booking represents confirmed occupied dates under the agreed booking-status rules. | BookingCalendar |
 | Validate its date range. | BookingCalendar |
+| Maintain the number of guest included in the reservation| Entrant |
+| Confirm a reservation using campsite's availability information | Availability |
+| Determine the status of reservation | BookingCalendar |
 
 ### 22\. BookingCalendar
 
@@ -302,6 +304,7 @@ User stories: US 01.04.01; US 01.04.02; US 01.05.01; US 01.07.01; US 02.06.01; s
 | Update calendar availability when reservations are confirmed or cancelled. | Booking |
 | Return available dates for a campsite to an entrant who has won a lottery. | Booking, Campsite |
 | Validate the selected campsite and reservation dates for a winning entrant| Booking, Campsite |
+| Coordinate availability updates when a reservation is confirmed , cancelled or rejected | Booking, Availability | 
 
 
 ### 23\. Admin
@@ -335,7 +338,7 @@ User stories: US 03.01.01; US 03.04.01
 | :---- | :---- |
 | List every registered campsite with name, owner, and location, kept current with Firestore. | Campsite |
 | Open a selected campsite to view its full details. | Campsite |
-| Remove a selected campsite after confirmation so it no longer appears in search or browse results. |  |
+| Remove a selected campsite after confirmation so it no longer appears in search or browse results. | Campsite |
 | Warn before removing a campsite with an active lottery or active reservations, then notify its entrants and owner. | LotteryListing, Booking, NotificationService |
 
 ### 26\. OwnerModerationService
@@ -356,9 +359,9 @@ User stories: US 03.03.01; US 03.06.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| List every uploaded image, including campsite promo images and profile images, kept current as images are uploaded or removed. |  |
+| List every uploaded image, including campsite promo images and profile images, kept current as images are uploaded or removed. | Image |
 | Identify which campsite or profile an image belongs to. | Campsite, Entrant, CampsiteOwner |
-| Remove a selected image after confirmation, deleting it from storage and clearing the reference that used it. |  |
+| Remove a selected image after confirmation, deleting it from storage and clearing the reference that used it. | Image, Campsite, Entrant |
 | Fall back to a default placeholder image after a removal. | Campsite, EntrantProfileService |
 
 ### 28\. NotificationLogService
@@ -379,9 +382,10 @@ User stories: US 03.12.01
 
 | Responsibilities | Collaborators |
 | :---- | :---- |
-| List every message sent from a campsite owner to an entrant, kept current as new messages are sent. |  |
-| Show the sender, recipient, content, and date and time sent for each log entry. |  |
-| Search or filter the log by sender or recipient. |  |
+| List every message sent from a campsite owner to an entrant, kept current as new messages are sent. | Message |
+| Show the sender, recipient, content, and date and time sent for each log entry. | Message |
+| Search or filter the log by sender or recipient. | Message |
+| Display whether each message was successfully sent | Message |
 
 
 ### 30\. ReservationService
@@ -452,6 +456,7 @@ User stories: US 01.01.01–US 01.01.03
 | Filters and searches campsites by location, date ranges, and guest count. | Campsite, CampsiteService |
 | Retrieves specific Campsite instances by ID or search criteria. | Campsite, CampsiteService |
 | Displays a list of campsites matching the entrant's applied filters. | Campsite, CampsiteService |
+| Determine whether an individual campsite matches the entrant search criteria | Campsite |
 
 ### 36\. EntrantBookingService
 
@@ -468,4 +473,18 @@ User stories: US 01.04.01,US 01.04.02,US 01.04.03, US 01.05.01, US 01.06.01, US 
 | Retrieve available booking dates for a campsite by querying BookingCalendar for a winning entrant. | BookingCalendar, Entrant, Campsite |
 | Present available campsites and their open date ranges to a multi-campsite lottery winner | Entrant, LotteryEntry, LotteryListing, BookingCalendar, Campsite |
 |Allow a winning entrant to decline a reservation if they change their mind|LotteryEntry, LotteryListing|
+
+### 37\.Image
+
+Type: Entity
+
+User stories: US 01.01.04 ,US 01.01.05,US 01.03.01, US 03.06.01
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Maintain a unique image ID, storage path, owner ID, uploader ID, and upload timestamp. | Campsite, Entrant |
+| Upload a photo and return its bitmap representation. | Campsite, Entrant |
+| Replace an existing photo and return the new bitmap representation. | Campsite, Entrant |
+| Remove the image. | Campsite, Entrant, ImageModerationService |
+| Generate a thumbnail bitmap for the image. | Campsite, Entrant |
 
