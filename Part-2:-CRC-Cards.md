@@ -217,6 +217,8 @@ User stories: US 02.04.01–US 02.04.07; US 02.05.01
 | Validate ordered date ranges, a positive winner count, and a nonnegative waitlist capacity when specified. | LotteryService |
 | Determine whether registration is open and whether its closing time has passed. | Clock, LotteryEntry |
 | Track listing/draw state and the recorded draw identifier to prevent repeated draws. | LotteryDrawService |
+| Determine whether the lottery has available capacity| LotteryEntry|
+
 
 ### 17\. LotteryEntry
 
@@ -229,6 +231,7 @@ User stories: Supports US 01.04.02; US 01.04.03; US 02.04.07; US 02.05.01
 | Represent entry state such as waiting, selected, or not selected. | LotteryDrawService |
 | Expose the entry information needed to apply the agreed draw eligibility rules. | LotteryDrawService |
 | Track a selected entrant's decision to accept or decline the lottery win. | Entrant, LotteryListing |
+| Maintain reservation reference associated with a selected lottery entry when one exists | Booking |
 
 ### 18\. LotteryService
 
