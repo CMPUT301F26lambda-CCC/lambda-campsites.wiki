@@ -24,6 +24,12 @@ We are designing a lottery-based campsite reservation system that gives people a
 
 - [[References and Resources]] - outside projects and courses that shaped the design
 
+## AI Disclosure
+
+Each member keeps their own page describing where they used AI on the project.
+
+- [[AI Disclosure: Sashreek Addanki]]
+
 ## Project Milestones
 - **Part 2: Preparation**
   - [Part 2: Product Backlog](https://github.com/orgs/CMPUT301F26lambda-CCC/projects/1/views/1) - lists all user stories
