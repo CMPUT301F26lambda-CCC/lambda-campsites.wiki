@@ -33,6 +33,7 @@ Each member keeps their own page describing where they used AI on the project.
 - [[AI Disclosure: Harmanjoth Kaur]]
 - [[AI Disclosure: Sreeman Reddy Gokula]]
 - [[AI Disclosure: Lalith Valluru]]
+- [[AI Disclosure: Aarush Bhat]]
 
 
 ## Project Milestones
