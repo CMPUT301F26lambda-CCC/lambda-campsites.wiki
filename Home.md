@@ -29,7 +29,7 @@ We are designing a lottery-based campsite reservation system that gives people a
 Each member keeps their own page describing where they used AI on the project.
 
 - [[AI Disclosure: Sashreek Addanki]]
-- [[AI Disclosure: sashreek Addanki]]
+- [[AI Disclosure: Raghav Sethi]]
 
 ## Project Milestones
 - **Part 2: Preparation**
