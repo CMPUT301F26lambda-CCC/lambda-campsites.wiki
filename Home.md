@@ -20,6 +20,8 @@ We are designing a lottery-based campsite reservation system that gives people a
 - [[Meeting Minutes 1]]
 - [[Meeting Minutes 2: October 25, 2026]]
 
+## References and resources
+
 ## Project Milestones
 - **Part 2: Preparation**
   - [Part 2: Product Backlog](https://github.com/orgs/CMPUT301F26lambda-CCC/projects/1/views/1) - lists all user stories
