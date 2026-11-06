@@ -97,3 +97,7 @@ All AI-assisted work on this project, one row per assisting prompt. The baseline
 | 2026-11-03 | Claude Sonnet 5.5 | once the conversation screen exists, turn talkback on and check the conversation list. does it merge and announce the unread count and the last message preview together in a way that makes sense when swiping through, or does it just read out a bare number with no context attached? | Issue #112 (no PR opened yet): TalkBack accessibility check on merged semantics in the conversation list. |
 | 2026-11-03 | Claude Sonnet 5.5 | check loading older messages right at the oldest page boundary, like when there's one message short of a full page and then zero left. confirm pagination comes back empty cleanly instead of throwing an out of bounds or cursor error. | Issue #112 (no PR opened yet): Boundary and edge-case testing on message pagination. |
 | 2026-11-03 | Claude Sonnet 5.5 | bro it's not working. the emulator is completely unresponsive and firestore and auth are both timing out. don't waste any more time messing around with random reboots or guessing what's going on under the hood, inspect the logs and ports and just tell me straight what's broken. | Issue #112 (no PR opened yet): Debugging emulator, ADB, and Firebase Local Emulator Suite connectivity timeouts. |
+
+## Attached Scripts
+
+The scripts mentioned above (`commit_gate.py` and the emulator and install helper scripts) are on [[AI Disclosure: Aarush Bhat, Scripts]].
