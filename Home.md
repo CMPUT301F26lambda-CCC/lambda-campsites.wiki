@@ -20,7 +20,9 @@ We are designing a lottery-based campsite reservation system that gives people a
 - [[Meeting Minutes 1]]
 - [[Meeting Minutes 2: October 25, 2026]]
 
+## References and Resources
 
+- [[References and Resources]] - outside projects and courses that shaped the design
 
 ## Project Milestones
 - **Part 2: Preparation**
