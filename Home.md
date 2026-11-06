@@ -41,3 +41,6 @@ Each member keeps their own page describing where they used AI on the project.
   - [Scrum board](https://github.com/orgs/CMPUT301F26lambda-CCC/projects/1/views/1?layout=board) - tracks user stories in progress
   - [[Part 2: Storyboard]] - app screens and how they connect
   - [[Part 2: CRC Cards]] - CRC cards for the main classes
+
+- **Part 3: Half-way Checkpoint**
+- [[Part 3: UML Class Diagram]]
