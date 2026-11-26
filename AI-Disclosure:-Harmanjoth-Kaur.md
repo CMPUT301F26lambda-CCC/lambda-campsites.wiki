@@ -36,7 +36,19 @@ I am getting error in this code find what cause the error&#x20; import androidx.
 Do I set Max guest count or would it be better if there is no max count for guest filter?Claude Opus 5.5 ) | Nov 3
 harman\@Mac lambda-campsites % git merge origin/main\ &#x20;Auto-merging app/src/main/java/com/lambda/campsite/view/screens/SearchScreen.kt\ &#x20;CONFLICT (content): Merge conflict in app/src/main/java/com/lambda/campsite/view/screens/SearchScreen.kt\ &#x20;Auto-merging app/src/main/res/values/strings.xml\ &#x20;CONFLICT (content): Merge conflict in app/src/main/res/values/strings.xml\ &#x20;Automatic merge failed; fix conflicts and then commit the result. I am getting merge conflict. check the screenshots and tell me which lines needs to be added to center to  resolve this(Claude Opus 5.5 ) | Nov 4
 After I resolve the merge conflict. play option is unavailable what might be the reason?(Claude Opus 5.5 ) | Nov 4
-Check my filter code in the screensot and If I use the match score feature in the future, won't removing the near-date matches reduce the number of results? What would be a good approach? (Claude Opus 5.5 )| Nov 4
+Check my filter code in the screenshot and If I use the match score feature in the future, won't removing the near-date matches reduce the number of results? What would be a good approach? (Claude Opus 5.5 )| Nov 4
 Can you help me improve the wording of this KDoc in the Screenshot(Claude Opus 5.5 )|Nov 4
 check screenshot ,does my KDoc accurately describes what this function does?|Nov 4
+For guests, I want an exact fit to be 100% and 10% less for each extra space, but never below 50%. How do I write this rule in Kotlin?(Claude Opus 5.5)|Nov 24
+If two or three filters are applied, how should they be combined? I want each filter to have the same weight. (Claude Opus 5.5)|Nov 24
+How do I show the score as a badge next to the lottery status, and change its colour depending on how good the match is? (Claude Opus 5.5)|Nov 24
+Why does the badge show 93% for three filters when guests is 80%?| Nov 25
+Profile doesn't have a photo field. How does Campsite store its photo, and can Profile do the same with ImageOwner? (Claude Opus 5.5)|Nov 25
+I got a merge conflict after pulling main into my match score branch. How do I fix it without losing my changes?| Nov 25
+My reviewer said TalkBack reads the score twice. Why does that happen, and how do I fix it? (Claude Opus 5.5)| Nov 26
+Why does an object not allow a companion object, and where do my constants go now? (Claude Opus 5.5) |Nov 26
+Android Studio shows sun.misc.Unsafe in red in my test. (Claude Opus 5.5) |Nov 26
+I picked a photo and nothing happened. Why does the avatar stay as initials? (Claude Opus 5.5)|	Nov 26
+I added imageId to ProfileFields and now FirestoreProfileRepository has errors. What did I break? (Claude Opus 5.5) | Nov 26
+
 
