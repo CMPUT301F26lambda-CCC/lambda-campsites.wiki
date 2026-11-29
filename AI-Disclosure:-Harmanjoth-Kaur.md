@@ -50,5 +50,13 @@ Why does an object not allow a companion object, and where do my constants go no
 Android Studio shows sun.misc.Unsafe in red in my test. (Claude Opus 5.5) |Nov 26
 I picked a photo and nothing happened. Why does the avatar stay as initials? (Claude Opus 5.5)|	Nov 26
 I added imageId to ProfileFields and now FirestoreProfileRepository has errors. What did I break? (Claude Opus 5.5) | Nov 26
-
-
+I'm getting an error on "guests: Int?))" after renaming my function. What's wrong with this line? |Nov 27
+NotificationRepository only has myNotifications(). How do I load every notification for the admin, and why don't I need the recipient filter here? (Claude Opus 5.5)|Nov 28
+How do I make the notification log update live when a new notification is sent, without the admin refreshing the screen? (Claude Opus 5.5)|Nov 28
+The notification only stores recipientId. Can I show the person's name in the log, or do I need to wait for another flow? (Claude Opus 5.5)| Nov 28
+How do I test what happens when the notifications fail to load, and that retry works? (Claude Opus 5.5)| Nov 28
+How do I format the sentAt Timestamp as a date and time like "Nov 19, 2026, 6:04 PM"? (Claude Opus 5.5)| Nov 28	
+I'm getting a red underline on "submit" in my Logs screen. Why does keyboard?.hide() cause a type mismatch? |Nov 28
+I added my AdminLogsTab line but now OwnerLotteriesList shows errors. What did I break in the when block? (Claude Opus 5.5)| Nov 28
+After adding my Logs screen, the tab shows two headers. How do I hide the shared "Lambda Campsite" bar only on the Logs tab? (Claude Opus 5.5)| Nov 28
+I got a merge conflict in LambdaCampsiteApp and after resolving it my teammate's admin screen disappeared. How do I keep both our changes? (Claude Opus 5.5)| Nov 28
