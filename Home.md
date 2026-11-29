@@ -19,6 +19,10 @@ We are designing a lottery-based campsite reservation system that gives people a
 
 - [[Meeting Minutes 1]]
 - [[Meeting Minutes 2: October 25, 2026]]
+- [[Meeting Minutes 3: October 28, 2026]]
+- [[Meeting Minutes 4: November 3, 2026]]
+- [[Meeting Minutes 5: November 22, 2026]]
+- [[Meeting Minutes 6: November 29, 2026]]
 
 ## References and Resources
 
