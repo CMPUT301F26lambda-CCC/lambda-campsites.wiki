@@ -6,7 +6,7 @@
 The team prepared for the demo. Everyone tested the app as an entrant, an owner and an admin, and made sure everything works before the final submission.
 
 ## Decisions
-- Only bug fixes are merged from now on, no new features.
+- Only bug fixes are merged from now on
 - Every open PR is reviewed before the submission.
 
 ## Action Items
