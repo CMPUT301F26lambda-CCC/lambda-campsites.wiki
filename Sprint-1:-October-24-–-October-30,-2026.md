@@ -12,6 +12,3 @@ Set up the project: the architecture, the starter code and the team's working pr
 
 ## Carried over
 All feature stories start in Sprint 2.
-
-## Notes
-Planning the architecture before writing code meant everyone built their flows the same way.
