@@ -57,6 +57,3 @@ Each member keeps their own page describing where they used AI on the project.
 
 - **Part 3: Half-way Checkpoint**
   - [[Part 3: UML Class Diagram]]
-
-- **Part 4: Half-way Checkpoint**
-  - [[Part 4: UML Class Diagram]]
