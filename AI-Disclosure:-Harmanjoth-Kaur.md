@@ -60,3 +60,10 @@ I'm getting a red underline on "submit" in my Logs screen. Why does keyboard?.hi
 I added my AdminLogsTab line but now OwnerLotteriesList shows errors. What did I break in the when block? (Claude Opus 5.5)| Nov 28
 After adding my Logs screen, the tab shows two headers. How do I hide the shared "Lambda Campsite" bar only on the Logs tab? (Claude Opus 5.5)| Nov 28
 I got a merge conflict in LambdaCampsiteApp and after resolving it my teammate's admin screen disappeared. How do I keep both our changes? (Claude Opus 5.5)| Nov 28
+The message log needs every message at once, but messages are stored inside each conversation. How does a collection group query work, and why does it need its own rule and index? (Claude Opus 5.5)| Nov 29
+My search test still passes when I search "SAM", but that matches the ID, not the name. How do I write a test that really checks the name search? (Claude Opus 5.5) | Nov 29
+Why does my controller use combine() for notifications and profiles, and what happens if the profiles fail to load but the notifications don't? (Claude Opus 5.5) | Nov 29
+I'm getting "Unresolved reference 'admin_logs_messages_coming'" after merging main. Why, and what do I change? (Claude Opus 5.5) | Nov 29
+git diff shows "\ No newline at end of file" for four of my files. How do I fix them and check that it worked? (Claude Opus 5.5) | Nov 29
+A message only stores who sent it. How do I work out who it was sent to from the conversation's owner and guest? (Claude Opus 5.5) | Nov 29
+git status says "All conflicts fixed but you are still merging". What does that mean, and why didn't my push update the PR? (Claude Opus 5.5)| Nov 29
