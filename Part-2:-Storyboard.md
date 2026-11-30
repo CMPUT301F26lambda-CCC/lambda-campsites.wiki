@@ -73,3 +73,6 @@ Everything starts at first launch and branches out from Home. A hand marks what 
 
 ### Part 15 · Admin: profiles, logs and roles
 ![Part 15 · Admin: profiles, logs and roles](https://github.com/user-attachments/assets/04a219e9-a583-42ea-957a-5af495e94b28)
+
+### Part 16 · Finding a lottery
+![Part 16 · Finding a lottery](https://github.com/user-attachments/assets/dc8c37f3-e210-4016-95bd-6983a966d35a)
