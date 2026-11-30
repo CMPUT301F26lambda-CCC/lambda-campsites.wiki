@@ -30,7 +30,7 @@ We are designing a lottery-based campsite reservation system that gives people a
 - [[Sprint 3: November 7 – November 13, 2026]]
 - [[Sprint 4: November 14 – November 20, 2026]]
 - [[Sprint 5: November 21 – November 27, 2026]]
-- [[Sprint 6: November 28 – December 30, 2026]]
+- [[Sprint 6: November 28 – November 30, 2026]]
 
 ## References and Resources
 
