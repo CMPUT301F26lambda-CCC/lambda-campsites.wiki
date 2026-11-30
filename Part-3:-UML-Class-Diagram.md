@@ -1,1 +1,3 @@
-[![Lambda Campsite UML diagram](https://github.com/user-attachments/assets/49a4b978-3234-48b1-9169-8f921761e623)](https://github.com/user-attachments/assets/49a4b978-3234-48b1-9169-8f921761e623)
+![UML class diagram](https://raw.githubusercontent.com/CMPUT301F26lambda-CCC/lambda-campsites/main/docs/images/class-diagram.png)
+
+![MVC diagram](https://raw.githubusercontent.com/CMPUT301F26lambda-CCC/lambda-campsites/main/docs/images/mvc.png)
