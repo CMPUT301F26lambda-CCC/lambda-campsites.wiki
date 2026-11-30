@@ -16,7 +16,6 @@ Every main screen in Lambda Campsite, grouped by feature. Under each screen's na
 
 ### Campsite owner · Campsites
 ![Campsite owner · Campsites](https://github.com/user-attachments/assets/2fffb592-b202-4abf-9382-f56a5e114519)
-<img width="5628" height="2014" alt="part-17-booked-dates" src="https://github.com/user-attachments/assets/be0289a6-3f7e-4a7a-a95e-c547520c3894" />
 
 ### Campsite owner · Lotteries
 ![Campsite owner · Lotteries](https://github.com/user-attachments/assets/d0a0daea-4e7b-499a-be96-1df26d2682ba)
